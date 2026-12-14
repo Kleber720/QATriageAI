@@ -27,14 +27,30 @@ ollama create qa-triage -f ollama/Modelfile
 ### 2. Backend (FastAPI)
 ```powershell
 cd backend
+
+# Primeira execução: criar o ambiente virtual e instalar as dependências
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# (Opcional) Copiar variáveis de ambiente se quiser alterar URL/modelo do Ollama
+Copy-Item .env.example .env
+
+# Iniciar o servidor
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 ```
+> Se o comando `python` não for reconhecido no Windows, use `py -m venv .venv`. Em Linux/macOS, use `python3 -m venv .venv`, `./.venv/bin/pip install -r requirements.txt` e `./.venv/bin/uvicorn app.main:app --reload --port 8000`.
+
 Swagger UI: `http://127.0.0.1:8000/docs`
 
 ### 3. Frontend (React + Vite)
 Em outro terminal:
 ```powershell
 cd frontend
+
+# Primeira execução: instalar as dependências
+npm install
+
+# Iniciar o servidor de desenvolvimento
 npm run dev
 ```
 Acesse **`http://localhost:5173`**.
